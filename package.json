@@ -10,6 +10,8 @@
   },
   "dependencies": {
     "bootstrap": "^5.3.8",
+    "emailjs": "^5.0.0",
+    "emailjs-com": "^3.2.0",
     "lucide-react": "^0.344.0",
     "react": "^18.2.0",
     "react-bootstrap-icons": "^1.11.6",

@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { MapPin, Phone, Mail, Calendar, CheckCircle, ChevronRight, Heart } from 'lucide-react';
+import emailjs from 'emailjs-com';
 
 const Contact = () => {
-  const [formData, setFormData] = useState({ name: '', email: '', phone: '' });
+  const [formData, setFormData] = useState({ name: '', email: '', phone: '' , message: '' });
   const [isSubmitted, setIsSubmitted] = useState(false);
 
   const handleInputChange = (e) => {
@@ -14,9 +15,27 @@ const Contact = () => {
     if (formData.name && formData.email) {
       setIsSubmitted(true);
       setTimeout(() => setIsSubmitted(false), 3000);
-      setFormData({ name: '', email: '', phone: '' });
+
+      const templateParams = {
+        from_name: formData.name,
+        from_email: formData.email,
+        from_phone: formData.phone,
+        from_message: formData.message
+      };
+      
+
+      emailjs.send('service_tscuitg', 'template_jynsant', templateParams, 'J2b9WI4PLWxZRg7TQ')
+        .then(() => {
+          setIsSubmitted(true);
+          setFormData({ name: '', email: '', phone: '', message: '' });
+        })
+        .catch((error) => {
+          alert('Erro ao enviar: ' + error);
+          setFormData({ name: '', email: '', phone: '', message: '' });
+        });
     }
   };
+
 
   const styles = {
     ctaSection: {
@@ -208,7 +227,7 @@ const Contact = () => {
             <h2 style={styles.title}>Comece Sua Transformação Hoje</h2>
             <div style={styles.divider}></div>
           </div>
-          
+
           <div style={styles.grid}>
             <div style={styles.infoSection} className="animate-slide-left">
               <div style={styles.infoItem}>
@@ -240,7 +259,7 @@ const Contact = () => {
                 </div>
               </div>
             </div>
-            
+
             <div style={styles.formCard} className="animate-slide-right">
               {isSubmitted ? (
                 <div style={styles.successMessage}>
@@ -292,6 +311,19 @@ const Contact = () => {
                       onFocus={(e) => e.target.style.borderColor = '#dc2626'}
                       onBlur={(e) => e.target.style.borderColor = '#374151'}
                     />
+                  </div>
+                  <div style={styles.inputGroup}>
+                    <label style={styles.label}>Mensagem</label>
+                      <textarea 
+                      type="areatext"
+                      name="message"
+                      value={formData.message}
+                      onChange={handleInputChange}
+                      style={{...styles.input, resize: 'none',}}
+                      placeholder="Sua mensagem..."
+                      onFocus={(e) => e.target.style.borderColor = '#dc2626'}
+                      onBlur={(e) => e.target.style.borderColor = '#374151'}>
+                      </textarea>
                   </div>
                   <button
                     type="submit"

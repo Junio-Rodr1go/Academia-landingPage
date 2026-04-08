@@ -10,7 +10,7 @@ Neste projeto tem:
 Botão para entrar em contato pelo whatsapp;
 design moderno, profissional e funcional;
 Informações importantes como a localização;
-Formulário que envia a mensagem diretamente para o Whatsapp da empresa;
+Formulário que envia a mensagem diretamente para o Email da empresa;
 depoimentos;
 perguntas frequentes;
 
